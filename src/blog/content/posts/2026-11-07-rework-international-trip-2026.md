@@ -1,5 +1,5 @@
 ---
-blog_file_name: rework-international-trip-2026
+blog_file_name: 2026-11-07-rework-international-trip-2026
 date: 2026-11-07
 layout: post
 publish: true
