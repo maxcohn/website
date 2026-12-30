@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear Calendar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <button id="prev" type="button" aria-label="Previous year">&lsaquo;</button>
+    <h1 id="year"></h1>
+    <button id="next" type="button" aria-label="Next year">&rsaquo;</button>
+    <button id="this-year" type="button">This year</button>
+    <button type="button" popovertarget="calendars">Calendars</button>
+    <span id="status" role="status"></span>
+    <button id="import" type="button">Import .ics</button>
+    <button id="clear" type="button" hidden>Clear</button>
+    <input id="files" type="file" accept=".ics,text/calendar" multiple hidden>
+  </header>
+  <main id="grid"></main>
+
+  <footer>Written with LLM assistance, December 2026.</footer>
+
+  <div id="calendars" popover>
+    <div class="picker-actions">
+      <button id="show-all" type="button">All</button>
+      <button id="show-none" type="button">None</button>
+    </div>
+    <ul id="calendar-list"></ul>
+  </div>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <div class="details-body">
+      <h2 id="details-title" data-field="title"></h2>
+      <p data-field="when"></p>
+      <p data-field="location"></p>
+      <p data-field="description"></p>
+      <p class="details-calendar" data-field="calendar"></p>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
