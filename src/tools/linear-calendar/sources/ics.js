@@ -4,7 +4,7 @@
 // Only events that matter at year scale are returned: all-day events, and
 // timed events that run past midnight into another day.
 import ICAL from '../vendor/ical.js/ical.js';
-import { toKey } from '../core/dates.js';
+import { dateToKey, toKey } from '../core/dates.js';
 
 const PALETTE = [
   '#1a73e8', '#188038', '#a142f4', '#d93025', '#b06000',
@@ -18,7 +18,7 @@ const MAX_OCCURRENCES = 50000;
 // are shown on the viewer's local date.
 function startKey(time) {
   if (time.isDate) return toKey(time.year, time.month - 1, time.day);
-  return localKey(time.toJSDate());
+  return dateToKey(time.toJSDate());
 }
 
 // The last day covered. In .ics files the end is exclusive.
@@ -29,11 +29,7 @@ function endKey(start, end) {
     last.day -= 1;
     return startKey(last);
   }
-  return localKey(new Date(end.toJSDate().getTime() - 1));
-}
-
-function localKey(date) {
-  return toKey(date.getFullYear(), date.getMonth(), date.getDate());
+  return dateToKey(new Date(end.toJSDate().getTime() - 1));
 }
 
 const spansDays = (start, end) =>

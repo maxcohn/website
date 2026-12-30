@@ -1,5 +1,5 @@
 // Wires the toolbar to the grid.
-import { toKey } from './core/dates.js';
+import { dateToKey } from './core/dates.js';
 import { renderYearGrid } from './ui/year-grid.js';
 import { sampleSource } from './sources/sample.js';
 import { createIcsSource, parseCalendar } from './sources/ics.js';
@@ -47,11 +47,9 @@ async function draw() {
   }));
   const byId = new Map(calendars.map((calendar) => [calendar.id, calendar]));
 
-  const now = new Date();
-  const todayKey = toKey(now.getFullYear(), now.getMonth(), now.getDate());
   renderYearGrid(grid, {
     year,
-    todayKey,
+    todayKey: dateToKey(new Date()),
     calendars,
     events: events.filter((event) => !byId.get(event.calendarId).hidden),
     onSelect: (event) =>
@@ -124,11 +122,6 @@ document
   .addEventListener('click', () => fileInput.click());
 document.getElementById('show-all').addEventListener('click', () => showAll(true));
 document.getElementById('show-none').addEventListener('click', () => showAll(false));
-
-// Clicking the backdrop closes the details.
-details.addEventListener('click', (event) => {
-  if (event.target === details) details.close();
-});
 
 fileInput.addEventListener('change', async () => {
   await importFiles([...fileInput.files]);

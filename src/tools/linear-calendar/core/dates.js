@@ -15,3 +15,8 @@ export function toKey(year, month, day) {
   const pad = (n) => String(n).padStart(2, '0');
   return `${year}-${pad(month + 1)}-${pad(day)}`;
 }
+
+// The key for a Date's day in the viewer's time zone.
+export function dateToKey(date) {
+  return toKey(date.getFullYear(), date.getMonth(), date.getDate());
+}

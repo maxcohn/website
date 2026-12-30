@@ -184,7 +184,6 @@ body {
 #details h2 { font-size: 18px; font-weight: 500; }
 #details [data-field="description"] { white-space: pre-wrap; }
 .details-calendar { color: var(--muted); }
-#details [hidden] { display: none; }
 
 footer {
   margin-top: 8px;

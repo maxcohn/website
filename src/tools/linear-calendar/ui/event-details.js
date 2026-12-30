@@ -22,5 +22,9 @@ export function showEventDetails(dialog, event, calendar) {
     el.hidden = !text;
   }
   dialog.style.setProperty('--color', calendar.color);
+  // Clicking the backdrop closes the dialog.
+  dialog.onclick = ({ target }) => {
+    if (target === dialog) dialog.close();
+  };
   dialog.showModal();
 }

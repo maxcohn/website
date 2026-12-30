@@ -2,6 +2,7 @@
 import { toKey } from '../core/dates.js';
 import { layoutMonth } from '../core/event-layout.js';
 import { textColorOn } from '../core/color.js';
+import { formatWhen } from '../core/format.js';
 import { COLUMNS, buildYear } from '../core/year-layout.js';
 
 const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
@@ -19,10 +20,10 @@ function cell(className, text) {
 
 const isWeekend = (column) => column % 7 === 0 || column % 7 === 6;
 
-function headerRow(columns) {
+function headerRow() {
   const row = cell('row header');
   row.append(cell('month-label'));
-  for (let column = 0; column < columns; column++) {
+  for (let column = 0; column < COLUMNS; column++) {
     const weekend = isWeekend(column) ? ' weekend' : '';
     row.append(cell('weekday' + weekend, WEEKDAYS[column % 7]));
   }
@@ -44,17 +45,15 @@ function eventBar({ event, lane, column, span, continuesBefore, continuesAfter }
   el.style.setProperty('--lane', lane);
   el.style.setProperty('--color', color);
   el.style.setProperty('--text-on-color', textColorOn(color));
-  el.title = event.start === event.end
-    ? `${event.title}\n${event.start}`
-    : `${event.title}\n${event.start} to ${event.end}`;
+  el.title = `${event.title}\n${formatWhen(event)}`;
   return el;
 }
 
-function monthRow(month, columns, todayKey, events, colors, onSelect) {
+function monthRow(month, todayKey, events, colors, onSelect) {
   const row = cell('row month');
   row.append(cell('month-label', MONTHS[month.month]));
 
-  for (let column = 0; column < columns; column++) {
+  for (let column = 0; column < COLUMNS; column++) {
     const day = column - month.offset + 1;
     const inMonth = day >= 1 && day <= month.length;
     const el = cell(inMonth ? 'day' : 'blank', inMonth ? day : undefined);
@@ -78,9 +77,9 @@ export function renderYearGrid(container, { year, todayKey, calendars, events, o
   const colors = new Map(calendars.map(({ id, color }) => [id, color]));
   container.style.setProperty('--columns', COLUMNS);
   container.replaceChildren(
-    headerRow(COLUMNS),
+    headerRow(),
     ...buildYear(year).map((month) =>
-      monthRow(month, COLUMNS, todayKey, events, colors, onSelect),
+      monthRow(month, todayKey, events, colors, onSelect),
     ),
   );
 }

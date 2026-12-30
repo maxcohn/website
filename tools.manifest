@@ -1,0 +1,4 @@
+# Tools vendored into src/tools by update-tools.sh.
+# name (dir under src/tools)|repo (dir under REPOS_DIR)|subdir to copy
+# Spaces are literal, so don't pad around the "|".
+linear-calendar|linear-calendar-view|src
